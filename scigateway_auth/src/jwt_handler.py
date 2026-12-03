@@ -2,12 +2,12 @@
 Module for providing a class for handling JWTs.
 """
 
-from datetime import datetime, timedelta, timezone
 import logging
-from typing import Any, Optional
+from datetime import UTC, datetime, timedelta
+from typing import Any
 
-from cryptography.hazmat.primitives import serialization
 import jwt
+from cryptography.hazmat.primitives import serialization
 
 from scigateway_auth.common.config import config
 from scigateway_auth.common.constants import PRIVATE_KEY, PUBLIC_KEY
@@ -40,7 +40,7 @@ class JWTHandler:
             "sessionId": icat_session_id,
             "username": icat_username,
             "userIsAdmin": self._is_user_admin(icat_username),
-            "exp": datetime.now(timezone.utc) + timedelta(minutes=config.authentication.access_token_validity_minutes),
+            "exp": datetime.now(UTC) + timedelta(minutes=config.authentication.access_token_validity_minutes),
         }
         return self._pack_jwt(payload)
 
@@ -55,7 +55,7 @@ class JWTHandler:
         return self._pack_jwt(
             {
                 "username": icat_username,
-                "exp": datetime.now(timezone.utc) + timedelta(days=config.authentication.refresh_token_validity_days),
+                "exp": datetime.now(UTC) + timedelta(days=config.authentication.refresh_token_validity_days),
             },
         )
 
@@ -80,7 +80,7 @@ class JWTHandler:
             if access_token_payload["username"] != refresh_token_payload["username"]:
                 raise UsernameMismatchError("The usernames in the access and refresh tokens do not match")
 
-            access_token_payload["exp"] = datetime.now(timezone.utc) + timedelta(
+            access_token_payload["exp"] = datetime.now(UTC) + timedelta(
                 minutes=config.authentication.access_token_validity_minutes,
             )
             ICATAuthenticator.refresh(access_token_payload["sessionId"])
@@ -108,7 +108,7 @@ class JWTHandler:
             raise InvalidJWTError(message) from exc
 
     @staticmethod
-    def _get_jwt_payload(token: str, jwt_decode_options: Optional[dict] = None) -> dict[str, Any]:
+    def _get_jwt_payload(token: str, jwt_decode_options: dict | None = None) -> dict[str, Any]:
         """
         Decode the provided JWT token and get its payload.
 

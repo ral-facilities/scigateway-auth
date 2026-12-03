@@ -10,7 +10,7 @@ services:
       - type: bind
         source: ./test
         target: /app/test
-    command: black scigateway_auth test
+    command: ruff format --check scigateway_auth test
 
   lint:
     build:
@@ -23,7 +23,7 @@ services:
       - type: bind
         source: ./test
         target: /app/test
-    command: flake8 scigateway_auth test
+    command: ruff check scigateway_auth test
 
   safety:
     build:
