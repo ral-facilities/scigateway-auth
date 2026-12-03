@@ -136,10 +136,11 @@ class ICATClient:
         # SQL injections.
         query = (
             "SELECT DISTINCT i.id FROM Investigation i JOIN i.investigationUsers as iu "  # noqa: S608
-            "JOIN iu.user u JOIN i.investigationInstruments as ii join ii.instrument as iii "
+            "JOIN iu.user u "
             f"WHERE u.name = '{username}' AND "  # noqa: B907
-            "iii.id NOT IN (SELECT DISTINCT ins.id FROM Instrument ins "
-            "JOIN ins.instrumentScientists as isc JOIN isc.user iscu "
+            "i.id NOT IN (SELECT i.id FROM Investigation i "
+            "JOIN i.investigationInstruments as ii JOIN ii.instrument as ins "
+            "JOIN ins.instrumentScientists as isc JOIN isc.user as iscu "
             f"WHERE iscu.name = '{username}')"  # noqa: B907
         )
         return ICATClient._fetch_ids_by_query(session_id, query)
