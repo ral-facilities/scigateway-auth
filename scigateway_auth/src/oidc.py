@@ -2,11 +2,11 @@
 OIDC module.
 """
 
-from cachetools.func import ttl_cache
 import jwt
 import requests
+from cachetools.func import ttl_cache
 
-from scigateway_auth.common.config import config, OidcProviderConfig
+from scigateway_auth.common.config import OidcProviderConfig, config
 from scigateway_auth.common.exceptions import InvalidJWTError, OidcProviderNotFoundError
 
 # Amount of leeway (in seconds) when validating exp & iat

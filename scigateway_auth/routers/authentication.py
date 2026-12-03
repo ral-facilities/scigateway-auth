@@ -60,7 +60,7 @@ def get_oidc_providers() -> JSONResponse:
             "display_name": provider_config.display_name,
             "configuration_url": provider_config.configuration_url,
             "client_id": provider_config.client_id,
-            "pkce": False if provider_config.client_secret else True,
+            "pkce": not provider_config.client_secret,
             "scope": provider_config.scope,
         }
 

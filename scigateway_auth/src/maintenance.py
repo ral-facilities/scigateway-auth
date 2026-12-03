@@ -4,7 +4,6 @@ Module for providing classes for handling maintenance modes.
 
 import json
 import logging
-from typing import Type, Union
 
 from pydantic import ValidationError
 
@@ -27,7 +26,7 @@ class MaintenanceBase:
     def __init__(
         self,
         config_path: str,
-        state_schema_class: Union[Type[MaintenanceStateSchema], Type[ScheduledMaintenanceStateSchema]],
+        state_schema_class: type[MaintenanceStateSchema] | type[ScheduledMaintenanceStateSchema],
     ) -> None:
         """
         Initialise the base maintenance class.
@@ -51,7 +50,7 @@ class MaintenanceBase:
         if self._state_schema_class is ScheduledMaintenanceStateSchema:
             return "scheduled maintenance"
 
-    def get_maintenance_state(self) -> Union[MaintenanceStateSchema, ScheduledMaintenanceStateSchema]:
+    def get_maintenance_state(self) -> MaintenanceStateSchema | ScheduledMaintenanceStateSchema:
         """
         Read and return the maintenance state from the file.
 
@@ -61,7 +60,7 @@ class MaintenanceBase:
         """
         logger.info("Attempting to get %s state", self._state_description)
         try:
-            with open(self._config_path, "r", encoding="utf-8") as file:
+            with open(self._config_path, encoding="utf-8") as file:
                 data = json.load(file)
                 return self._state_schema_class(**data)
         except (OSError, json.JSONDecodeError, TypeError) as exc:
@@ -75,7 +74,7 @@ class MaintenanceBase:
 
     def update_maintenance_state(
         self,
-        maintenance_state: Union[MaintenanceStateSchema, ScheduledMaintenanceStateSchema],
+        maintenance_state: MaintenanceStateSchema | ScheduledMaintenanceStateSchema,
     ) -> None:
         """
         Update the maintenance state in the file.

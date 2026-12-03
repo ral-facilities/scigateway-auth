@@ -2,8 +2,6 @@
 Model for defining the API schema models.
 """
 
-from typing import Optional
-
 from pydantic import BaseModel, ConfigDict, Field, SecretStr
 
 
@@ -24,7 +22,7 @@ class LoginDetailsPostRequestSchema(BaseModel):
     """
 
     mnemonic: str = Field(description="The ICAT mnemonic")
-    credentials: Optional[UserCredentialsPostRequestSchema] = Field(default=None, description="The ICAT credentials")
+    credentials: UserCredentialsPostRequestSchema | None = Field(default=None, description="The ICAT credentials")
 
 
 class MaintenanceStateSchema(BaseModel):
