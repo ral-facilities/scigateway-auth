@@ -22,5 +22,7 @@ security:
       reason: dev only, vulnerable package pinned by safety so cannot be bumped
     SFTY-20261023-10299:
       reason: dev only, vulnerable package pinned by safety so cannot be bumped
+    SFTY-20261023-16869:
+      reason: dev only, vulnerable package pinned by safety so cannot be bumped
     SFTY-20261023-24590:
       reason: dev only, vulnerable package pinned by safety so cannot be bumped
