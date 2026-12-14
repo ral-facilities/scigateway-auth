@@ -3,7 +3,7 @@ Module for the overall configuration for the application.
 """
 
 from pathlib import Path
-from typing import List, Self
+from typing import Self
 
 from pydantic import BaseModel, ConfigDict, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -15,9 +15,9 @@ class APIConfig(BaseModel):
     """
 
     root_path: str = ""  # (If using a proxy) The path prefix handled by a proxy that is not seen by the app.
-    allowed_cors_headers: List[str]
-    allowed_cors_origins: List[str]
-    allowed_cors_methods: List[str]
+    allowed_cors_headers: list[str]
+    allowed_cors_origins: list[str]
+    allowed_cors_methods: list[str]
 
 
 class MaintenanceConfig(BaseModel):

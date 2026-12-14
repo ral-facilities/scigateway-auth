@@ -2,7 +2,7 @@
 Unit tests for the `JWTHandler` class.
 """
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from unittest.mock import Mock, patch
 
 import pytest
@@ -41,7 +41,7 @@ class TestJWTHandler:
 
         :return: Predefined datetime object.
         """
-        return datetime(2024, 1, 17, 10, 0, 0, 0, tzinfo=timezone.utc)
+        return datetime(2024, 1, 17, 10, 0, 0, 0, tzinfo=UTC)
 
     @patch("scigateway_auth.src.jwt_handler.datetime")
     def test_get_access_token_non_admin(self, mock_datetime):

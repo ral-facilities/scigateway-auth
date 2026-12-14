@@ -5,10 +5,10 @@ Unit tests for the `oidc` module.
 import time
 from unittest.mock import Mock, patch
 
-from cryptography.hazmat.primitives import serialization
 import jwt
 import pytest
 import requests
+from cryptography.hazmat.primitives import serialization
 
 from scigateway_auth.common.exceptions import InvalidJWTError, OidcProviderNotFoundError
 from scigateway_auth.src import oidc
@@ -24,7 +24,6 @@ MOCK_JWKS = {"keys": [JWK_PUBLIC]}
 
 
 class MockRequestsResponse:
-
     def __init__(self, json):
         self._json = json
 

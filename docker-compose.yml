@@ -10,7 +10,9 @@ services:
       - type: bind
         source: ./test
         target: /app/test
-    command: black scigateway_auth test
+    command: ruff format --check scigateway_auth test
+    profiles:
+      - checks
 
   lint:
     build:
@@ -23,13 +25,17 @@ services:
       - type: bind
         source: ./test
         target: /app/test
-    command: flake8 scigateway_auth test
+    command: ruff check scigateway_auth test
+    profiles:
+      - checks
 
   safety:
     build:
       context: .
       target: test
-    command: safety check --file=requirements-prod.txt --full-report
+    command: safety check --full-report
+    profiles:
+      - checks
 
   tests:
     build:
@@ -45,6 +51,8 @@ services:
       - type: bind
         source: ./coverage.xml
         target: /app/coverage.xml
+    profiles:
+      - checks
 
 
   scigateway-auth:
@@ -61,3 +69,5 @@ services:
     ports:
       - 8000:8000
     restart: on-failure
+    profiles:
+      - dev

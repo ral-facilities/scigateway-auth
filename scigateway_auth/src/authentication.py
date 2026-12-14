@@ -4,6 +4,7 @@ Module for providing a class for handling authentication.
 
 import json
 import logging
+from http import HTTPStatus
 from typing import Any
 
 import requests
@@ -48,7 +49,7 @@ class ICATAuthenticator:
             verify=config.icat_server.certificate_validation,
             timeout=config.icat_server.request_timeout_seconds,
         )
-        if response.status_code == 200:
+        if response.status_code == HTTPStatus.OK:
             return response.json()["sessionId"]
         else:
             raise ICATAuthenticationError(response.json()["message"])
@@ -68,7 +69,7 @@ class ICATAuthenticator:
             verify=config.icat_server.certificate_validation,
             timeout=config.icat_server.request_timeout_seconds,
         )
-        if response.status_code == 200:
+        if response.status_code == HTTPStatus.OK:
             return response.json()["userName"]
         else:
             raise ICATAuthenticationError(response.json()["message"])
@@ -104,5 +105,5 @@ class ICATAuthenticator:
             verify=config.icat_server.certificate_validation,
             timeout=config.icat_server.request_timeout_seconds,
         )
-        if response.status_code != 204:
+        if response.status_code != HTTPStatus.NO_CONTENT:
             raise ICATAuthenticationError("The session ID was unable to be refreshed")

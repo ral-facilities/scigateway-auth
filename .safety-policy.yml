@@ -1,0 +1,28 @@
+security:
+  ignore-vulnerabilities:
+    SFTY-20261017-72390:
+      reason: dev only, vulnerable package pinned by safety so cannot be bumped
+    SFTY-20261017-54654:
+      reason: dev only, vulnerable package pinned by safety so cannot be bumped
+    SFTY-20261017-57659:
+      reason: dev only, vulnerable package pinned by safety so cannot be bumped
+    SFTY-20261020-11422:
+      reason: dev only, vulnerable package pinned by safety so cannot be bumped
+    SFTY-20261020-13394:
+      reason: dev only, vulnerable package pinned by safety so cannot be bumped
+    SFTY-20261020-18367:
+      reason: dev only, vulnerable package pinned by safety so cannot be bumped
+    SFTY-20261020-25530:
+      reason: dev only, vulnerable package pinned by safety so cannot be bumped
+    SFTY-20261020-34461:
+      reason: dev only, vulnerable package pinned by safety so cannot be bumped
+    SFTY-20261020-81101:
+      reason: dev only, vulnerable package pinned by safety so cannot be bumped
+    SFTY-20261020-91319:
+      reason: dev only, vulnerable package pinned by safety so cannot be bumped
+    SFTY-20261023-10299:
+      reason: dev only, vulnerable package pinned by safety so cannot be bumped
+    SFTY-20261023-16869:
+      reason: dev only, vulnerable package pinned by safety so cannot be bumped
+    SFTY-20261023-24590:
+      reason: dev only, vulnerable package pinned by safety so cannot be bumped

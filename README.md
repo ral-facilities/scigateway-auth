@@ -13,7 +13,7 @@ This microservice requires an ICAT server to run against.
 ### Prerequisites
 
 - Docker and Docker Compose installed (if you want to run the microservice inside Docker)
-- Python 3.11 and Poetry installed on your machine (if you are not using Docker)
+- Python 3.11 and `uv` installed on your machine (if you are not using Docker)
 - ICAT server to connect to
 - Private and public key pair (must be OpenSSH encoded) for encrypting and decrypting the JWTs
 - This repository cloned
@@ -127,16 +127,14 @@ be synced to the container next time you run the tests.
 
 ### Outside of Docker
 
-Ensure that Python and Poetry are installed on your machine before proceeding. To install Poetry,
-follow [the instructions](https://python-poetry.org/docs/#installing-with-the-official-installer) from their
-documentation.
+Ensure that Python and `uv` are installed on your machine before proceeding. To install `uv`, follow [the instructions](https://docs.astral.sh/uv/getting-started/) from their documentation.
 
 1. Install the project's dependencies:
 
    ```bash
-   poetry install
+   uv sync
    ```
-   
+
 2. Start the application:
 
    ```bash
@@ -278,30 +276,54 @@ cat new_maintenance.json > maintenance/maintenance.json
 rm new_maintenance.json
 ```
 
-### Nox Sessions
+## Development
 
-This repository contains a [Nox](https://nox.thea.codes) file (`noxfile.py`) which exists in the root level of this
-repository. There are a handful of sessions which help with repetitive tasks during development. To install Nox, use the
-following command:
+### uv
 
+`uv` is used for dependency management: https://docs.astral.sh/uv/getting-started/
+
+### ruff
+
+`ruff` is used for formatting and linting: https://docs.astral.sh/ruff/tutorial/
+
+### pytest
+
+`pytest` is used for testing: https://docs.pytest.org/en/stable/
+
+### Docker
+`docker` is used for containerisation: https://docs.docker.com/engine/
+
+`docker compose` is used to run tests and other checks reproducibly: https://docs.docker.com/compose/
+
+To run all checks:
 ```bash
-pip install --user --upgrade nox
+sudo docker compose --profile=checks up
 ```
 
-To run a specific Nox session, use the following:
-
+To run checks individually:
 ```bash
-nox -s [SESSION NAME]
+sudo docker compose up format
+sudo docker compose up lint
+sudo docker compose up safety
+sudo docker compose up tests
 ```
 
-Currently, the following Nox sessions have been created:
-- `black` - this uses [Black](https://black.readthedocs.io/en/stable/) to format Python code to a pre-defined style.
-- `lint` - this uses [flake8](https://flake8.pycqa.org/en/latest/) with a number of additional plugins (see the
-  included`noxfile.py` to see which plugins are used) to lint the code to keep it Pythonic. `.flake8` configures
-  `flake8` and the plugins.
-- `safety` - this uses [safety](https://github.com/pyupio/safety) to check the dependencies (pulled directly from
-  Poetry) for any known vulnerabilities. This session gives the output in a full ASCII style report.
-- `tests` - this uses [pytest](https://docs.pytest.org/en/stable/) to execute the automated tests in `test/`.
+Alternatively, these can be run directly with `uv run`:
+```bash
+uv run ruff format --check
+uv run ruff check
+uv run safety check
+uv run pytest --config-file=test/pytest.ini --cov=scigateway_auth --cov-report=term-missing
+```
+
+or without `uv run` if the virtual environment is active:
+```bash
+source .venv/bin/activate
+ruff format --check
+ruff check
+safety check
+pytest --config-file=test/pytest.ini --cov=scigateway_auth --cov-report=term-missing
+```
 
 ### Automated Checks during Git Commit (Pre Commit)
 

@@ -12,8 +12,8 @@ repos:
     -   id: trailing-whitespace
 -   repo: local
     hooks:
-    -   id: black
-        name: black
-        entry: poetry run black
+    -   id: format
+        name: format
+        entry: uv run ruff format
         language: system
         types: [python]
