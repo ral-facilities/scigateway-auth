@@ -13,7 +13,7 @@ This microservice requires an ICAT server to run against.
 ### Prerequisites
 
 - Docker and Docker Compose installed (if you want to run the microservice inside Docker)
-- Python 3.11 and Poetry installed on your machine (if you are not using Docker)
+- Python 3.11 and `uv` installed on your machine (if you are not using Docker)
 - ICAT server to connect to
 - Private and public key pair (must be OpenSSH encoded) for encrypting and decrypting the JWTs
 - This repository cloned
@@ -127,16 +127,14 @@ be synced to the container next time you run the tests.
 
 ### Outside of Docker
 
-Ensure that Python and Poetry are installed on your machine before proceeding. To install Poetry,
-follow [the instructions](https://python-poetry.org/docs/#installing-with-the-official-installer) from their
-documentation.
+Ensure that Python and `uv` are installed on your machine before proceeding. To install `uv`, follow [the instructions](https://docs.astral.sh/uv/getting-started/) from their documentation.
 
 1. Install the project's dependencies:
 
    ```bash
-   poetry install
+   uv sync
    ```
-   
+
 2. Start the application:
 
    ```bash
@@ -325,4 +323,28 @@ ruff format --check
 ruff check
 safety check
 pytest --config-file=test/pytest.ini --cov=scigateway_auth --cov-report=term-missing
+```
+
+### Automated Checks during Git Commit (Pre Commit)
+
+To make use of Git's ability to run custom hooks, [pre-commit](https://pre-commit.com/) is used. Pip is used to install
+this tool:
+
+```bash
+pip install --user --upgrade pre-commit
+```
+
+This repo contains an existing config file for `pre-commit` (`.pre-commit-config.yaml`) which needs to be installed
+using:
+
+```bash
+pre-commit install
+```
+
+When you commit work on this repo, the configured commit hooks will be executed, but only on the changed files. This is
+good because it keeps the process of committing a simple one, but to run the hooks on all the files locally, execute the
+following command:
+
+```bash
+pre-commit run --all-files
 ```
